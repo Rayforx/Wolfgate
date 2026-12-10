@@ -1,4 +1,5 @@
 # Medical bounty prototypes, unidentified corpses may spawn with one of these damage prototypes.
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: MurderedBlunt
   damageSets:
@@ -14,6 +15,7 @@
       penalty: 20
   baseReward: 4000 # 8K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: MurderedPierce
   damageSets:
@@ -29,6 +31,7 @@
       penalty: 20
   baseReward: 4000 # 8K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: MurderedSlash
   damageSets:
@@ -44,6 +47,7 @@
       penalty: 20
   baseReward: 4000 # 8K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: MildBruteMix
   damageSets:
@@ -69,6 +73,7 @@
       penalty: 20
   baseReward: 4000 # 10K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: Suffocated
   damageSets:
@@ -84,6 +89,7 @@
       penalty: 20
   baseReward: 4000 # 8K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: PlasmaFire
   damageSets:
@@ -94,6 +100,7 @@
       penalty: 20
   baseReward: 4000 # 24K-64K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: Spaced
   damageSets:
@@ -119,6 +126,7 @@
       penalty: 20
   baseReward: 2000 # 17K-48K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: MildBurnMix
   damageSets:
@@ -144,6 +152,7 @@
       penalty: 20
   baseReward: 4000 # 8K-16K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: Insuls
   damageSets:
@@ -159,6 +168,7 @@
       penalty: 20
   baseReward: 3000 # 15K-23K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: AcidSlimes
   damageSets:
@@ -169,6 +179,7 @@
       penalty: 40
   baseReward: 5000 # 17K-25K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: SpiderAttackMild
   damageSets:
@@ -189,6 +200,7 @@
       value: 40
   baseReward: 7000 # 13.2K-19K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: SpiderAttack
   damageSets:
@@ -204,6 +216,7 @@
       value: 40
   baseReward: 10000 # 17.2K-24K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: DeliciousMushroom
   damageSets:
@@ -224,6 +237,7 @@
       value: 60
   baseReward: 8000 # 14.8K-21K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: HyperpacmanGoneWrong
   damageSets:
@@ -244,6 +258,7 @@
       penalty: 20
   baseReward: 12000 # 21.5K-47K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: AsphyxAndCellular
   damageSets:
@@ -259,6 +274,7 @@
       penalty: 50
   baseReward: 10000 # 17K-25K
 
+# WOLFGATE(Wolfmed)
 - type: medicalBounty
   id: DeliciousUranium
   damageSets:
