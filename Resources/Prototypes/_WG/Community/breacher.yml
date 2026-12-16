@@ -1,0 +1,36 @@
+- type: vessel
+  id: WGViperBreacher
+  parent: BaseVessel
+  name: 'VG Breacher'
+  description: 'A boarding ship that hooks, hacks and reels in a target to take it intact. It cannot win a straight fight.'
+  price: 170000
+  category: Medium # 460 tiles
+  group: Viper
+  access: Viper
+  shuttlePath: /SharedMaps/_WG/Community/breacher.yml
+  guidebookPage: null
+  class:
+  - Corvette
+  - Mercenary
+  engine:
+  - AME
+
+- type: gameMap
+  id: WGViperBreacher
+  mapName: 'VG Breacher'
+  mapPath: /SharedMaps/_WG/Community/breacher.yml
+  minPlayers: 0
+  stations:
+    WGViperBreacher:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Breacher VG{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          VGInfanteer: [ 0, 0 ]
+          VGLieutenant: [ 0, 0 ]
+          VGCommander: [ 0, 0 ]

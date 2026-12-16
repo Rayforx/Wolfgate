@@ -11,6 +11,7 @@ Module containing ships made by the Wolfgate community
 
 - [`Resources/Prototypes/_WG/Community/akula.yml`](../../../Resources/Prototypes/_WG/Community/akula.yml)
 - [`Resources/Prototypes/_WG/Community/bonita.yml`](../../../Resources/Prototypes/_WG/Community/bonita.yml)
+- [`Resources/Prototypes/_WG/Community/breacher.yml`](../../../Resources/Prototypes/_WG/Community/breacher.yml)
 - [`Resources/Prototypes/_WG/Community/commuter.yml`](../../../Resources/Prototypes/_WG/Community/commuter.yml)
 - [`Resources/Prototypes/_WG/Community/executive.yml`](../../../Resources/Prototypes/_WG/Community/executive.yml)
 - [`Resources/Prototypes/_WG/Community/kobold.yml`](../../../Resources/Prototypes/_WG/Community/kobold.yml)
@@ -26,6 +27,7 @@ Module containing ships made by the Wolfgate community
 
 - [`Resources/SharedMaps/_WG/Community/akula.yml`](../../../Resources/SharedMaps/_WG/Community/akula.yml)
 - [`Resources/SharedMaps/_WG/Community/bonita.yml`](../../../Resources/SharedMaps/_WG/Community/bonita.yml)
+- [`Resources/SharedMaps/_WG/Community/breacher.yml`](../../../Resources/SharedMaps/_WG/Community/breacher.yml)
 - [`Resources/SharedMaps/_WG/Community/commuter.yml`](../../../Resources/SharedMaps/_WG/Community/commuter.yml)
 - [`Resources/SharedMaps/_WG/Community/executive.yml`](../../../Resources/SharedMaps/_WG/Community/executive.yml)
 - [`Resources/SharedMaps/_WG/Community/kobold.yml`](../../../Resources/SharedMaps/_WG/Community/kobold.yml)
