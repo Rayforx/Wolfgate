@@ -4,7 +4,7 @@
   name: 'VG Breacher'
   description: 'A boarding ship that hooks, hacks and reels in a target to take it intact. It cannot win a straight fight.'
   price: 170000
-  category: Medium # 460 tiles
+  category: Medium # 468 tiles
   group: Viper
   access: Viper
   shuttlePath: /SharedMaps/_WG/Community/breacher.yml
