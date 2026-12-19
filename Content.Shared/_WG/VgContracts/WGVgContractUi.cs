@@ -266,7 +266,7 @@ public sealed class WGVgContractsBook
     public List<WGVgBetrayerView> Betrayers = new();
 
     /// <summary>Money the Group has taken in this round. Filled for Vipers only.</summary>
-    public int Take;
+    public long Take;
 
     /// <summary>The contract whose thread is in <see cref="Thread"/>, 0 for none.</summary>
     public int Open;

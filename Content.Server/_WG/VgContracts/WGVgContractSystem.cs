@@ -86,7 +86,7 @@ public sealed partial class WGVgContractSystem : EntitySystem
     public IEnumerable<WGVgContract> All => _contracts.Values;
 
     /// <summary>What the Group has taken in this round.</summary>
-    public int Earned => (int) Math.Clamp(_take, int.MinValue, int.MaxValue);
+    public long Earned => _take;
 
     public override void Initialize()
     {
