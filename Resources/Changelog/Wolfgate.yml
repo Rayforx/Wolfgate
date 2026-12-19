@@ -13020,3 +13020,176 @@ Entries:
   id: 100793
   time: '2026-12-18T22:12:06.0000000+00:00'
   url: https://github.com/VanguardControl/Wolfgate/pull/1194
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: >-
+        Fixed a client error, and items briefly showing in the wrong place, when
+        a packed bag was inside a safety deposit box.
+  id: 100794
+  time: '2026-12-19T00:32:22.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1208
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: >-
+        The modsuit's ion jetpack module no longer works as a free jetpack in
+        your hand.
+    - type: Fix
+      message: The nuclear reactor guide page displays properly again.
+    - type: Fix
+      message: EVA gas tank dispensers no longer run out.
+    - type: Fix
+      message: Uniform printers can be linked to a material silo.
+    - type: Fix
+      message: Avali feathers keep their color in a deposit box.
+    - type: Fix
+      message: >-
+        Gin and Sonic and Brainbomb no longer fill your blood with drugs that
+        take up to an hour to clear.
+    - type: Fix
+      message: The view stops swaying once you are back on your feet after poisoning.
+    - type: Fix
+      message: >-
+        Copied data sticks, cut drugs, specialist kit armor and Lost Worlds
+        records show their proper names.
+    - type: Fix
+      message: Explosions no longer leave a light behind that never goes out.
+    - type: Fix
+      message: >-
+        NPC ship crew no longer spawn with their ID and pocket items on the
+        floor.
+  id: 100795
+  time: '2026-12-19T00:35:01.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1203
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: >-
+        Fixed typos and mismatched terms in Xenonid, medical, drydock and
+        species text.
+    - type: Tweak
+      message: Admin-help canned replies are shorter.
+  id: 100796
+  time: '2026-12-19T01:44:58.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1217
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: Fixed typos, stray markup and two broken links across the guidebook.
+    - type: Fix
+      message: The Diona guide page no longer says Diona can't wear shoes.
+  id: 100797
+  time: '2026-12-19T02:10:34.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1218
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: >-
+        The turret controller window updates while it is open and can be opened
+        again after closing it.
+    - type: Fix
+      message: The chat highlight button has its tooltip.
+    - type: Fix
+      message: >-
+        Crew who take a post aboard the Lupercal arrive with its uniform and
+        gear.
+    - type: Fix
+      message: >-
+        A stack of scratch tickets, glass bottles or bait worms sells for the
+        price of every item in it.
+  id: 100798
+  time: '2026-12-19T12:33:58.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1205
+- author: NEWSUI
+  changes:
+    - type: Add
+      message: Add a new house ship, the Pearl
+  id: 100799
+  time: '2026-12-19T15:35:46.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/948
+- author: Happyowl93
+  changes:
+    - type: Fix
+      message: The nuclear fission reactor manual opens in the guidebook again.
+  id: 100800
+  time: '2026-12-19T16:45:12.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1233
+- author: Happyowl93
+  changes:
+    - type: Add
+      message: >-
+        Xenonid queens and hivelords can grow acid spires to attack ship engines
+        outside the protected central landing zone.
+    - type: Add
+      message: >-
+        Playing a xenonid earns your selected character 5u of black goo every 10
+        active minutes, up to 150u per round.
+  id: 100801
+  time: '2026-12-19T17:40:11.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1215
+- author: Happyowl93
+  changes:
+    - type: Remove
+      message: Retired Godfather, Fugitive and Underground faction crew starts.
+    - type: Add
+      message: >-
+        Discover the Filthy Grail through Reeva at Central or the Last Orders
+        delivery.
+    - type: Add
+      message: >-
+        Sign up for 22 criminal contracts with Ellis Rook, solo or with your
+        crew, to earn credits, telecrystals and standing.
+    - type: Add
+      message: >-
+        Customs can issue warrants. Judges and the Overseer get first call on
+        protection and recovery jobs through Bench dispatch.
+    - type: Add
+      message: >-
+        Trusted Vagrants can skim a stolen PDA or scan a fully cuffed victim
+        with a Blackwire skimmer. Victims can request an ATM reversal while
+        other crews hunt the stolen token.
+    - type: Tweak
+      message: >-
+        Rook’s standing unlocks four former Underground ships. Their airlocks
+        use regular ship access.
+    - type: Fix
+      message: Login clears old Underground faction locks.
+  id: 100802
+  time: '2026-12-19T17:55:09.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1160
+- author: DriftingSkies
+  changes:
+    - type: Tweak
+      message: >-
+        Slashers, leapers, twitchers and hunters no longer knock you down. They
+        stagger you, then run a limb through you and hold on while they bite and
+        stab. You stay standing and keep your weapon.
+    - type: Add
+      message: >-
+        Tap your movement keys to tear free of a Remade that has you pinned.
+        Cutting off its arm, hurting it, or a shove from a friend also works.
+    - type: Add
+      message: Hoppers cling to you and slow you down. Thrash about to throw them off.
+    - type: Add
+      message: >-
+        Three Remade around someone pinned, or two around someone in crit, start
+        pulling limbs off.
+    - type: Add
+      message: >-
+        The Remade hunt in packs. One alone hides, follows you and calls the
+        rest. They surround you and rush together, and go for your back when you
+        turn it.
+    - type: Add
+      message: >-
+        Go down near the Remade and one drags you off to the others to be eaten.
+        Hurting it makes it let go.
+    - type: Tweak
+      message: >-
+        Remade attacks have new slashing, stabbing, biting and bone-breaking
+        sounds.
+    - type: Fix
+      message: Fixed Debug clients crashing when stereo ambient music started.
+  id: 100803
+  time: '2026-12-19T17:55:54.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1209
