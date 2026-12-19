@@ -80,13 +80,13 @@ public sealed partial class WGVgContractSystem : EntitySystem
     /// <summary>Money that has reached the Vipers this round, less what drops paid back.</summary>
     private readonly Dictionary<NetUserId, Queue<TimeSpan>> _posts = new();
     private readonly Dictionary<NetUserId, Queue<TimeSpan>> _lookups = new();
-    private int _take;
+    private long _take;
     private TimeSpan _nextCheck;
 
     public IEnumerable<WGVgContract> All => _contracts.Values;
 
     /// <summary>What the Group has taken in this round.</summary>
-    public int Earned => _take;
+    public int Earned => (int) Math.Clamp(_take, int.MinValue, int.MaxValue);
 
     public override void Initialize()
     {
@@ -1380,7 +1380,7 @@ public sealed partial class WGVgContractSystem : EntitySystem
                 })
                 .OrderBy(row => row.Name)
                 .ToList();
-            book.Take = _take;
+            book.Take = Earned;
             // The Group's closed work, except a cull that names the viewer.
             book.History = _contracts.Values.Where(c => !c.Live && !Hidden(c, holder))
                 .OrderByDescending(c => c.ClosedOrder)

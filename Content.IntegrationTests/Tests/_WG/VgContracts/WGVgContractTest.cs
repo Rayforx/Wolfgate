@@ -345,6 +345,17 @@ public sealed partial class WGVgContractTest
                 Assert.That(scene.Bank(viper), Is.EqualTo(20_003_003));
                 Assert.That(scene.Bank(client), Is.Zero);
                 Assert.That(scene.Total, Is.EqualTo(total));
+
+                // The round's take adds up over several payments at the highest price.
+                for (var i = 0; i < 2; i++)
+                {
+                    scene.SetBank(client, WGVgContractRules.MaxPrice);
+                    var more = scene.PostCustom(client, WGVgContractRules.MaxPrice, WGVgPayMode.Before);
+                    scene.Act(viper, WGVgContractAction.Accept, more);
+                    scene.Act(viper, WGVgContractAction.JobDone, more);
+                }
+
+                Assert.That(scene.Book.Earned, Is.EqualTo(60_003_003));
             });
         }
         finally
@@ -2266,8 +2277,8 @@ public sealed partial class WGVgContractTest
             await client.WaitAssertion(() =>
             {
                 Assert.That(Said(fragment, "Paid on arrival."), Is.EqualTo(1), "A closed contract lost its thread.");
-                var steps = new[] { "wg-vg-contracts-ui-job-done", "wg-vg-contracts-ui-mark", "wg-vg-contracts-ui-quote" }.Select(k => Loc.GetString(k));
-                Assert.That(Tree(fragment).OfType<VgButton>().Where(b => b.VisibleInTree).Select(b => b.Text), Has.None.AnyOf(steps));
+                Assert.That(Tree(fragment).OfType<VgButton>().Where(b => b.VisibleInTree).Select(b => b.Text),
+                    Is.EqualTo(new[] { Loc.GetString("wg-vg-contracts-ui-back") }), "A closed contract offered a step.");
                 Assert.That(Tree(fragment).OfType<LineEdit>().Any(e => e.VisibleInTree), Is.False, "A closed contract still took lines.");
                 Press(Button(fragment, "wg-vg-contracts-ui-back"));
                 sent.Clear();
