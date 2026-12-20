@@ -13193,3 +13193,81 @@ Entries:
   id: 100803
   time: '2026-12-19T17:55:54.0000000+00:00'
   url: https://github.com/VanguardControl/Wolfgate/pull/1209
+- author: ImogenOC
+  changes:
+    - type: Tweak
+      message: >-
+        Removed a short freeze every 10 seconds caused by the contract board,
+        and one caused by robotic arms over large piles.
+    - type: Tweak
+      message: Ships breaking apart in battle slow the server down a little less.
+  id: 100804
+  time: '2026-12-19T22:02:49.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1204
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: >-
+        NPC ships and helm autopilots no longer misjudge where some hulls are
+        when they steer round them.
+    - type: Fix
+      message: >-
+        Remade travelling through the vents no longer wake up and attack from
+        inside their Monolith.
+  id: 100805
+  time: '2026-12-19T22:03:48.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1219
+- author: ImogenOC
+  changes:
+    - type: Tweak
+      message: >-
+        The rules foreword and a lobby tip name Wolfgate where they named
+        Monolith.
+    - type: Remove
+      message: The Monolith tab is gone from the changelog window.
+  id: 100806
+  time: '2026-12-20T00:17:14.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1237
+- author: ImogenOC
+  changes:
+    - type: Add
+      message: >-
+        The guidebook has a new window with search across every page, Back and
+        Forward, a path above each page, and an outline for long pages.
+    - type: Add
+      message: >-
+        Guidebook pages are regrouped into ten sections, and every rule has its
+        own row.
+    - type: Add
+      message: >-
+        Guidebook rows have icons, and pages end with related pages and the
+        pages that link to them.
+    - type: Add
+      message: A glossary, with definitions shown when you hover a term on any page.
+    - type: Add
+      message: 'Guidebook settings: text size, start page, hidden sections and more.'
+    - type: Add
+      message: Shift+F1 opens the guide for the item under your cursor or in your hand.
+  id: 100807
+  time: '2026-12-20T01:03:21.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1220
+- author: ImogenOC
+  changes:
+    - type: Fix
+      message: The buttons in a window's title bar now fit inside the bar.
+  id: 100808
+  time: '2026-12-20T01:03:27.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1235
+- author: Happyowl93
+  changes:
+    - type: Fix
+      message: >-
+        Boiler acid globs damage turrets, crates and walls. Boiler gas and
+        Sapper shotgun blasts spare wild xenonids.
+    - type: Fix
+      message: >-
+        Sapper traps and mines target correctly on rotated ships and in open
+        space. Aiming them no longer swings your claws.
+  id: 100809
+  time: '2026-12-20T01:46:11.0000000+00:00'
+  url: https://github.com/VanguardControl/Wolfgate/pull/1240
