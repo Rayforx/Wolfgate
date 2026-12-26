@@ -4,7 +4,7 @@ Anvilhold Drydock, whose docks take visiting ships though it can't be piloted (`
 (`WGDrydock`, `Resources/Maps/_WG/Drydock/drydock.yml`) that repairs and refits
 ships parked in its five berths: North, South, Small North, Small South and the EVA dock's. A pilot either pulls up to a berth console or hails the
 dockmaster from their helm (Hailing module) and books a berth. A ship sold with a mobile drydock console also works as one, paying in
-materials instead of credits. A `WGDrydockRepairVoucher` on the payer, in hand, a worn slot or a cyborg's put-away tool module, pays for one whole
+materials instead of credits. A `WGDrydockRepairVoucher` on the payer, in hand, a worn slot or a cyborg's put-away gripper module, pays for one whole
 repair at a console that takes credits; it is used up when the work starts and handed back if the job aborts
 (`WGDrydockSystem.Vouchers.cs`). `IssueShipVouchers` (used by Reaver bounties) binds one to each helping ship, which it
 alone can repair, and skips a ship that still holds an unused one. A helper's ship is the deeded ship their player
@@ -33,8 +33,8 @@ come in until the centre of its bounds is in the area.
 
 Cranes come in three sizes, `WGDrydockCrane` (36-tile arm), `WGDrydockCraneLarge` (60) and `WGDrydockCraneHuge` (80,
 the station's), each with a `Mirrored` variant. They are 2x2 HV machines whose speed scales with the power they get.
-Below 25% a crane stalls, and starting work needs every crane at half power. A job whose cranes stay stalled for
-`powerAbortTime` (60 s) aborts and refunds its unfinished work.
+Below 25% a crane stalls. A job starts on the cranes that have at least half their power and leaves the others parked; it
+needs one. A job whose cranes all stay stalled for `powerAbortTime` (60 s) aborts and refunds its unfinished work.
 
 Each arm lane is scanned every 2 s, gap included. A solid entity there (walls, windows, machines; not cables, pipes
 or decals) blocks the crane: it takes no work, and stalls its slot if it blocks mid-job. The boom also stops short of
@@ -45,6 +45,12 @@ a solid entity on its row, so items beyond it are out of reach.
 The dockmaster, Hammer Ironstrike (`WGDrydockDockmaster`, a dwarf with HailResponder), mans
 `WGComputerDrydockTraffic` and answers hails. His booking window is a per-caller hail service (`WGDrydockOperator`),
 which can sit on a console instead, as on the Lupercal's dockmaster's desk, so it stays when he is gone.
+A booking and a job keep the character who pays, not only the body, since an AI core can change hands and a player can
+go on as someone else: with another player or character in the body a booking lapses, and a refund goes to the character
+who paid. A refund is lost if that character is gone, its player is offline or deposits are off. While the bank is saving
+a V.NET payment of that player it takes no deposit, so the refund waits and is tried again every second. The job's
+closing message counts only what is paid, and names what waits or is lost.
+
 A booking takes the smallest free berth that fits the ship, for 5 minutes, and gives the ship a guide frame and
 approach lights (`WGDrydockGuideComponent`, drawn by `WGDrydockGuideOverlay`). Work starts once the ship has held
 still in the berth for 2 s and is paid then; a booking that lapses or is cancelled costs nothing. Walk-in consoles
@@ -368,6 +374,7 @@ keeps each ship's quote for 10 s while its damage stays the same. With no Anvilh
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Loose.cs`](WGDrydockSystem.Loose.cs)
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Materials.cs`](WGDrydockSystem.Materials.cs)
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Modules.cs`](WGDrydockSystem.Modules.cs)
+- [`Content.Server/_WG/Drydock/WGDrydockSystem.Payer.cs`](WGDrydockSystem.Payer.cs)
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Record.cs`](WGDrydockSystem.Record.cs)
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Refits.cs`](WGDrydockSystem.Refits.cs)
 - [`Content.Server/_WG/Drydock/WGDrydockSystem.Sides.cs`](WGDrydockSystem.Sides.cs)

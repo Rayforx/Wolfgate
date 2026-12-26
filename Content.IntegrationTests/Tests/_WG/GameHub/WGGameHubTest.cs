@@ -79,12 +79,40 @@ public sealed class WGGameHubTest
             var (received, total) = data.GetProgress(Game);
             Assert.That(received, Is.EqualTo(total));
 
+            // A download saved under its older name is kept.
+            var files = client.ResolveDependency<IResourceManager>().UserData;
+            var folder = new ResPath("/wolfgate_games");
+            files.Rename(folder / "freedoom1.wad.dat", folder / "freedoom1.wad");
+            files.Rename(folder / "freedoom1.wad.dat.txt", folder / "freedoom1.wad.version");
+            data.SetManifest(Game, total, "testversion");
+            Assert.That(data.GetStatus(Game), Is.EqualTo(WGGameDataStatus.Ready), "An older download should still be used");
+            Assert.That(files.Exists(folder / "freedoom1.wad.dat"));
+
             using var file = data.OpenData(Game);
             Assert.That(file.Length, Is.EqualTo(total));
 
             var head = new byte[4];
             file.ReadExactly(head);
             Assert.That(System.Text.Encoding.ASCII.GetString(head), Is.EqualTo("IWAD"));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>A game every client ships is ready at once, and has no levels to report.</summary>
+    [Test]
+    public async Task GameWithoutDataIsReady()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var client = pair.Client;
+        var data = client.ResolveDependency<WGGameDataManager>();
+
+        await client.WaitAssertion(() =>
+        {
+            Assert.That(client.ProtoMan.Index<WGGamePrototype>(ClientHub.PowderToyGame).HasLeaderboard, Is.False);
+            Assert.That(client.ProtoMan.Index<WGGamePrototype>(Game).HasLeaderboard);
+            client.System<ClientHub>().RequestManifest(ClientHub.PowderToyGame);
+            Assert.That(data.GetStatus(ClientHub.PowderToyGame), Is.EqualTo(WGGameDataStatus.Ready));
         });
 
         await pair.CleanReturnAsync();

@@ -103,6 +103,10 @@ public sealed partial class WGWarmthSystem : SharedWGWarmthSystem
     public override void Initialize()
     {
         base.Initialize();
+
+        // Both take a new body on the same tick. Read before its core is, a chilled skin counted as a chilled core.
+        UpdatesAfter.Add(typeof(WolfmedBodyTemperatureSystem));
+
         Subs.CVar(Cfg, WGWarmthCVars.WindChillPerSpeed, value => _windChillPerSpeed = value, true);
         Subs.CVar(Cfg, WGWarmthCVars.WindChillMax, value => _windChillMax = value, true);
         Subs.CVar(Cfg, WGWarmthCVars.WetCooling, value => _wetCooling = value, true);
@@ -266,6 +270,18 @@ public sealed partial class WGWarmthSystem : SharedWGWarmthSystem
         var comp = EnsureComp<WGWarmthComponent>(body);
         var before = comp.Wetness;
         comp.Wetness = MathF.Min(1f, before + units / 20f);
+        if (Quantize(before) != Quantize(comp.Wetness))
+            Dirty(body, comp);
+    }
+
+    /// <summary>Leaves a body no wetter than <paramref name="most"/>, for when its water is used for something.</summary>
+    public void DryTo(EntityUid body, float most)
+    {
+        if (!TryComp<WGWarmthComponent>(body, out var comp) || comp.Wetness <= most)
+            return;
+
+        var before = comp.Wetness;
+        comp.Wetness = MathF.Max(0f, most);
         if (Quantize(before) != Quantize(comp.Wetness))
             Dirty(body, comp);
     }

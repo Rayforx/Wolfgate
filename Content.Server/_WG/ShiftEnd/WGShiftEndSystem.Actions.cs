@@ -20,7 +20,7 @@ public sealed partial class WGShiftEndSystem
     /// <summary>The body a player acts with from the panel, if it can bank.</summary>
     private EntityUid? Actor(ICommonSession session)
     {
-        return Active && session.AttachedEntity is { } body && HasComp<BankAccountComponent>(body) ? body : null;
+        return Active && session.AttachedEntity is { } body && CanBank(body) ? body : null;
     }
 
     private void Tell(EntityUid body, string message)
@@ -30,12 +30,14 @@ public sealed partial class WGShiftEndSystem
 
     public void SellShip(ICommonSession session)
     {
-        if (Actor(session) is not { } body)
+        if (!Active || session.AttachedEntity is not { } body || !MayOpen(body))
             return;
 
+        // An AI is told by the sale itself, which ends its round.
+        var ai = !CanBank(body);
         if (!_shipyard.TryShiftEndSell(body, out var refusal))
-            Tell(body, refusal ?? Loc.GetString("wg-shift-end-ship-refused"));
-        else
+            Tell(session.AttachedEntity ?? body, refusal ?? Loc.GetString("wg-shift-end-ship-refused"));
+        else if (!ai)
             Tell(body, Loc.GetString("wg-shift-end-ship-sold"));
     }
 
@@ -263,7 +265,7 @@ public sealed partial class WGShiftEndSystem
             return;
         }
 
-        if (_shipyard.FoundOrganics(body, GetEntityQuery<MobStateComponent>(), GetEntityQuery<TransformComponent>()) is { } passenger)
+        if (_shipyard.FoundOrganics(body, GetEntityQuery<MobStateComponent>(), GetEntityQuery<TransformComponent>(), wgStoring: true) is { } passenger)
         {
             Tell(body, Loc.GetString("wg-shift-end-cryo-passenger", ("name", passenger)));
             return;

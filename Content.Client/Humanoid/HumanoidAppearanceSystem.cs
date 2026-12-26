@@ -226,6 +226,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.BodyRigPresent = ulong.MaxValue; // WOLFGATE(BodyRig)
         profile.ApplyUnderwearDefaults(humanoid); // WOLFGATE(Underwear): preview the saved visibility
         humanoid.MarkingGlow = ProfileMarkingGlow(profile); // WOLFGATE(MarkingGlow): the doll glows as the profile says
+        humanoid.Visor = profile.Visor; // WOLFGATE(RaceProtogen): the doll wears the visor the player made
         humanoid.PermanentlyHidden = new HashSet<HumanoidVisualLayers>();
         humanoid.HiddenLayers = new Dictionary<HumanoidVisualLayers, SlotFlags>();
         humanoid.CustomBaseLayers = customBaseLayers;
@@ -258,15 +259,24 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         // I am lazy and I CBF resolving the previous mess, so I'm just going to nuke the markings.
         // Really, markings should probably be a separate component altogether.
         ClearAllMarkings(humanoid, sprite);
+        var pregnancy = _genitalsVisuals.PregnancyOverlay(uid); // WOLFGATE(Intimacy): select the stage this viewer can see
 
         foreach (var markingList in humanoid.MarkingSet.Markings.Values)
         {
             foreach (var marking in markingList)
             {
+                if (_genitalsVisuals.HideMarking(marking.MarkingId, pregnancy != null)) // WOLFGATE(Genitals): respect the server switch for adult overlays
+                    continue; // WOLFGATE(Genitals)
+
                 if (_markingManager.TryGetMarking(marking, out var markingPrototype))
                     ApplyMarking(uid, markingPrototype, marking.MarkingColors, marking.Visible, humanoid, sprite); // WOLFGATE(Genitals)
             }
         }
+
+        // WOLFGATE(Intimacy) START: draw the pregnancy overlay once under clothing
+        if (pregnancy != null)
+            ApplyMarking(uid, pregnancy, new[] { humanoid.SkinColor }, true, humanoid, sprite);
+        // WOLFGATE END
 
         humanoid.ClientOldMarkings = new MarkingSet(humanoid.MarkingSet);
     }
@@ -529,13 +539,26 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         // I fucking hate this. I'll get around to refactoring sprite layers eventually I swear
         // Just a week away...
 
+        // WOLFGATE(Intimacy) START: keep the runtime overlay in sync when clothing changes chest visibility
+        var pregnancy = _genitalsVisuals.PregnancyOverlay(ent.Owner);
+        if (pregnancy != null && pregnancy.BodyPart == layer)
+            ApplyMarking(ent.Owner, pregnancy, new[] { ent.Comp.SkinColor }, true, ent, sprite);
+        // WOLFGATE END
+
         foreach (var markingList in ent.Comp.MarkingSet.Markings.Values)
         {
             foreach (var marking in markingList)
             {
-                if (_markingManager.TryGetMarking(marking, out var markingPrototype) && markingPrototype.BodyPart == layer)
+                // WOLFGATE(Intimacy): avoid restoring a hidden or replaced marking on a partial redraw
+                if (!_genitalsVisuals.HideMarking(marking.MarkingId, pregnancy != null)
+                    && _markingManager.TryGetMarking(marking, out var markingPrototype) && markingPrototype.BodyPart == layer)
                     ApplyMarking(ent.Owner, markingPrototype, marking.MarkingColors, marking.Visible, ent, sprite); // WOLFGATE(Genitals)
             }
         }
+
+        // WOLFGATE(RaceProtogen) START: a visor goes and comes back with the layer it is on, before the server confirms it
+        var redrawn = new Content.Client._WG.RaceProtogen.WGLayerRedrawnEvent(layer);
+        RaiseLocalEvent(ent.Owner, ref redrawn);
+        // WOLFGATE END
     }
 }

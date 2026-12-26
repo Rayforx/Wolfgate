@@ -11,7 +11,7 @@ drydock-console-transaction-failed = The transaction failed.
 drydock-console-started = Repair started: { $count } { $count ->
     [one] item
    *[other] items
-} for { $price } cr.
+} for { $price } thlr.
 drydock-console-voucher-used = Repair started: { $count } { $count ->
     [one] item
    *[other] items
@@ -28,9 +28,11 @@ drydock-console-finished = Work complete on { $ship }.
 drydock-console-finished-skipped = Work complete on { $ship }. Skipped { $count } { $count ->
     [one] item
    *[other] items
-} the cranes couldn't do. Refunded: { $refund } cr.
-drydock-console-aborted = Ship left the berth. Unfinished work refunded: { $refund } cr.
-drydock-console-aborted-power = The cranes lost power. Unfinished work refunded: { $refund } cr.
+} the cranes couldn't do. Refunded: { $refund } thlr.
+drydock-console-aborted = Ship left the berth. Unfinished work refunded: { $refund } thlr.
+drydock-console-aborted-power = The cranes lost power. Unfinished work refunded: { $refund } thlr.
+drydock-refund-waiting = Another { $amount } thlr will be refunded once the bank finishes a payment.
+drydock-refund-lost = { $amount } thlr could not be refunded.
 drydock-console-no-power = The cranes have no power.
 drydock-console-cranes-blocked = The cranes' arms are blocked.
 drydock-console-crane-busy = This crane is already working for another console.
@@ -77,6 +79,7 @@ drydock-voucher-issued-crew = [font size=16][bold]FREE REPAIR EARNED![/bold][/fo
 
 drydock-module-already-fitted = That module is already in this slot.
 drydock-module-fitted-elsewhere = That module is already fitted in slot { $slot }; a ship carries one of each.
+drydock-module-family = Slot { $slot } already holds a { wg-ship-module-family }; a ship carries one.
 drydock-module-slot-taken = Slot { $slot } already holds a module; empty it first.
 drydock-module-needs-kit = That module needs a { $kit } aboard the ship.
 drydock-module-not-owner = Only the ship's deed holder can empty its module slots.
