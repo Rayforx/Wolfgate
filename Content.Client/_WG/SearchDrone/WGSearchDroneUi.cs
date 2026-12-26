@@ -107,7 +107,7 @@ public sealed partial class WGSearchDroneWindow : FancyWindow
     private readonly Label _where = new() { HorizontalAlignment = HAlignment.Center };
     private readonly Control _screen = new() { VerticalExpand = true };
     private readonly ScalingViewport _picture = new() { ViewportSize = new Vector2i(PictureSize, PictureSize), MouseFilter = MouseFilterMode.Ignore };
-    private readonly WGSearchDroneChart _chart = new(MinReach, MaxReach);
+    private readonly WGSearchDroneChart _chart = new(MinReach, MaxReach, PictureReach);
     private readonly FixedEye _noPicture = new();
     private readonly Button _camera;
     private readonly WGWarnButton _destroy;
@@ -552,7 +552,7 @@ public sealed class WGSearchDroneChart : BaseShuttleControl
         set => ActualRadarRange = Math.Clamp(value, WorldMinRange, WorldMaxRange);
     }
 
-    public WGSearchDroneChart(float minReach, float maxReach) : base(minReach, maxReach, minReach)
+    public WGSearchDroneChart(float minReach, float maxReach, float reach) : base(minReach, maxReach, reach)
     {
         _shuttles = EntManager.System<ShuttleSystem>();
         _transform = EntManager.System<SharedTransformSystem>();

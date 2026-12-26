@@ -26,6 +26,10 @@
       state: generic_panel_open
   - type: ActivatableUI
     key: enum.WGSearchDroneUiKey.Key
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TheViperGroup
+    popupMessage: wg-search-drone-error-not-viper
   - type: UserInterface
     interfaces:
       enum.WGSearchDroneUiKey.Key:
@@ -124,19 +128,15 @@
     price: 100000
     flying: WGSearchDroneTier3Flying
 
-# In flight: loose on the map, never on a grid. Ships shove it aside without harm. Only shots and blasts hurt it.
+# In flight, on what every robot that flies by itself is built on.
 - type: entity
   abstract: true
+  parent: WGBaseDroneFlying
   id: WGBaseSearchDroneFlying
-  save: false
   components:
-  - type: Transform
-    gridTraversal: false
-  - type: Clickable
-  - type: InteractionOutline
+  - type: WGSearchDrone
   - type: Sprite
     sprite: _WG/SearchDrone/search_drone.rsi
-    drawdepth: Effects
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -144,32 +144,6 @@
         light:
           True: { visible: true }
           False: { visible: false }
-  - type: Physics
-    bodyType: Dynamic
-    linearDamping: 0
-    angularDamping: 0
-    fixedRotation: true
-    sleepingAllowed: false
-  - type: TileFrictionModifier
-    modifier: 0 # it keeps its speed between two steps of its flight
-  - type: Fixtures
-    fixtures:
-      hit:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.6
-        layer:
-        - BulletImpassable
-        - Opaque # beams look for this one
-      body: # smaller, so it fits through a door
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-        density: 100
-        mask:
-        - FlyingMobMask
-  - type: Damageable
-    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -184,8 +158,7 @@
   - type: RadarBlip
     radarColor: "#8c8c8c"
     scale: 1
-  - type: CleanupImmune
-  - type: Eye # the console's camera, which sees no more than someone floating there would
+  - type: Eye # the console's camera, and walls block its view as they would a person's
     pvsScale: 2 # as far as its window shows a live picture
   - type: PointLight # open space is unlit, so without it only the lens and the engine show
     radius: 2.5
@@ -204,7 +177,7 @@
     - state: tier1_light
       map: [ "light" ]
       shader: unshaded
-  - type: WGSearchDrone
+  - type: WGDroneFlight
     speed: 100
   - type: DetectionRangeMultiplier
     infraredMultiplier: 0.5
@@ -221,7 +194,7 @@
     - state: tier2_light
       map: [ "light" ]
       shader: unshaded
-  - type: WGSearchDrone
+  - type: WGDroneFlight
     speed: 150
   - type: Destructible
     thresholds:
@@ -249,7 +222,7 @@
     - state: tier3_light
       map: [ "light" ]
       shader: unshaded
-  - type: WGSearchDrone
+  - type: WGDroneFlight
     speed: 200
   - type: Destructible
     thresholds:

@@ -26,14 +26,10 @@ public sealed partial class WGSearchDronePackedComponent : Component
     public EntProtoId Flying;
 }
 
-/// <summary>A launched search drone. It wanders the sector and scans the ships it comes across for its target.</summary>
+/// <summary>A launched search drone. It scans the ships it comes across for its target. How it flies is on its flight component.</summary>
 [RegisterComponent]
 public sealed partial class WGSearchDroneComponent : Component
 {
-    /// <summary>Metres a second. Quiet flight halves it.</summary>
-    [DataField(required: true)]
-    public float Speed;
-
     /// <summary>Within this many metres it notices any ship, however cold.</summary>
     [DataField]
     public float NoticeRange = 1000f;
@@ -46,11 +42,11 @@ public sealed partial class WGSearchDroneComponent : Component
     [DataField]
     public TimeSpan ScanTime = TimeSpan.FromSeconds(10);
 
-    /// <summary>How long it goes after one ship before it gives up on it.</summary>
+    /// <summary>How long it goes after one ship before it gives up on it, on top of the straight flight there.</summary>
     [DataField]
     public TimeSpan ChaseTime = TimeSpan.FromMinutes(2);
 
-    /// <summary>How long it leaves a ship alone after a find, or after a chase that came to nothing.</summary>
+    /// <summary>How long it leaves a ship alone after a find, or once one has got away from it, as by docking or cloaking.</summary>
     [DataField]
     public TimeSpan IgnoreTime = TimeSpan.FromMinutes(10);
 
@@ -61,18 +57,6 @@ public sealed partial class WGSearchDroneComponent : Component
     /// <summary>How often it reports while it shadows.</summary>
     [DataField]
     public TimeSpan ShadowReport = TimeSpan.FromMinutes(1);
-
-    /// <summary>A shot that passes within this many metres drives it off.</summary>
-    [DataField]
-    public float FleeRange = 100f;
-
-    /// <summary>How far it flies from a shot.</summary>
-    [DataField]
-    public float FleeDistance = 5000f;
-
-    /// <summary>Metres a second on its way out of a ship it has got into.</summary>
-    [DataField]
-    public float WayOutSpeed = 4f;
 
     /// <summary>Damage it repairs each second.</summary>
     [DataField]
@@ -134,7 +118,7 @@ public enum WGSearchDroneStatus : byte
     Flying,
     Paused,
 
-    /// <summary>The ship or the body it is set to find no longer exists.</summary>
+    /// <summary>The ship or the body it is set to find no longer exists, or the person is in cryosleep and may yet wake up.</summary>
     Gone,
 }
 
