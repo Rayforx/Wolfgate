@@ -730,7 +730,8 @@ public sealed partial class WGDroneFlightSystem : EntitySystem
             if (!hold)
                 heading = PastHulls(map, at, Detour(map, at, -at, null), speed, pace);
         }
-        else if (!hold && !InDissonance(map, at + heading * speed)) // where it would be in a second
+        // Where it would be in a second, also when it only keeps in step with what it follows.
+        else if (!InDissonance(map, at + (hold ? pace : heading * speed + pace)))
         {
             comp.AtEdge = true;
             comp.GiveUp = TimeSpan.Zero;
