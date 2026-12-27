@@ -105,7 +105,7 @@
   - type: Sprite
     state: tier1
   - type: WGSearchDronePacked
-    price: 25000
+    price: 20000
     flying: WGSearchDroneTier1Flying
 
 - type: entity
@@ -115,7 +115,7 @@
   - type: Sprite
     state: tier2
   - type: WGSearchDronePacked
-    price: 50000
+    price: 40000
     flying: WGSearchDroneTier2Flying
 
 - type: entity
@@ -125,7 +125,7 @@
   - type: Sprite
     state: tier3
   - type: WGSearchDronePacked
-    price: 100000
+    price: 80000
     flying: WGSearchDroneTier3Flying
 
 # In flight, on what every robot that flies by itself is built on.

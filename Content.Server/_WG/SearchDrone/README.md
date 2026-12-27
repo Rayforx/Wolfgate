@@ -15,9 +15,9 @@ leaves out new players and their ships, and says when a ship's IFF is on, since 
 
 | Drone | Price | Speed | Health | Sensors, against a ship's helm |
 |---|---|---|---|---|
-| Garter | 25,000 | 100 m/s | 1,000 | Half as far |
-| Krait | 50,000 | 150 m/s | 1,250 | Three quarters as far |
-| Taipan | 100,000 | 200 m/s | 1,500 | As far |
+| Garter | 20,000 | 100 m/s | 1,000 | Half as far |
+| Krait | 40,000 | 150 m/s | 1,250 | Three quarters as far |
+| Taipan | 80,000 | 200 m/s | 1,500 | As far |
 
 It is too big to carry. Pull it out through an airlock into open space, clear of any deck, and activate it there. It launches,
 and it can't be taken back. The Group may own four drones at once, launched or not. More consoles don't raise that number,
