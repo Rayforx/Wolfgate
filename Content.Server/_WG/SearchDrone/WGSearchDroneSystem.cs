@@ -611,7 +611,7 @@ public sealed partial class WGSearchDroneSystem : EntitySystem
         while (minds.MoveNext(out _, out var mind))
         {
             if (mind.UserId is not { } user || mind.OwnedEntity is not { } body || body == viewer
-                || _holders.HolderOf(body) == null || !listed.Contains(CardName(Name(body))) || IsNew(user))
+                || _holders.HolderOf(body) == null || !listed.Contains(CardName(Name(body))) || !_vipers.GoesBy(body, Name(body)) || IsNew(user))
                 continue;
 
             Add(people, Name(body).Trim(), body, false);
