@@ -141,6 +141,10 @@ public sealed partial class WGSearchDroneWindow : FancyWindow
         _ship.OnPressed += _ => SwitchKind(false);
         _person.OnPressed += _ => SwitchKind(true);
         _picker.OnItemSelected += _ => RefreshOffers();
+        foreach (var label in _picker.Children.SelectMany(child => child.Children).OfType<Label>())
+        {
+            label.ClipText = true; // or a long name pushes the other column out of the window
+        }
 
         _noDrones = new Label { Text = Loc.GetString("wg-search-drone-none"), FontColorOverride = Dim };
         _noSightings = new Label { Text = Loc.GetString("wg-search-drone-no-sightings"), FontColorOverride = Dim };
@@ -405,6 +409,7 @@ public sealed partial class WGSearchDroneWindow : FancyWindow
     private void RefreshOffers()
     {
         var target = Target;
+        _picker.ToolTip = target?.Name;
         _note.Visible = _shown.Count == 0 || target is { Lit: true };
         _note.Text = _shown.Count > 0 ? Loc.GetString("wg-search-drone-target-lit")
             : Loc.GetString(_people ? "wg-search-drone-no-people" : "wg-search-drone-no-ships");

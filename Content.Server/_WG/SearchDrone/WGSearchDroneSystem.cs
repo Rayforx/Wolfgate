@@ -21,6 +21,7 @@ using Content.Shared._WG.Lattice;
 using Content.Shared._WG.Newbie;
 using Content.Shared._WG.SearchDrone;
 using Content.Shared._WG.Vehicles.Core;
+using Content.Shared.Access.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Database;
@@ -595,7 +596,7 @@ public sealed partial class WGSearchDroneSystem : EntitySystem
 
     /// <summary>
     /// Everyone on the crew manifest by name, which leaves out ghosts and those who have left the game. New players and
-    /// the viewer are left out too. The name is the body's, as the manifest's is, since a role can have a name of its own.
+    /// the viewer are left out too. The name is the body's, since a role can have a name of its own.
     /// </summary>
     private Dictionary<string, Known?> People(EntityUid viewer)
     {
@@ -603,15 +604,17 @@ public sealed partial class WGSearchDroneSystem : EntitySystem
         if (!_cfg.GetCVar(CCVars.CrewManifestUnsecure) || _manifest.GetCrewManifest() is not { } manifest)
             return people;
 
-        var listed = manifest.Entries.Select(entry => entry.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // The manifest reads a name off the ID card, which cuts a long one short.
+        static string CardName(string name) => string.Concat(name.Trim().Take(IdCardConsoleComponent.MaxFullNameLength)).TrimEnd();
+        var listed = manifest.Entries.Select(entry => CardName(entry.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var minds = EntityQueryEnumerator<MindComponent>();
         while (minds.MoveNext(out _, out var mind))
         {
             if (mind.UserId is not { } user || mind.OwnedEntity is not { } body || body == viewer
-                || _holders.HolderOf(body) == null || !listed.Contains(Name(body)) || IsNew(user))
+                || _holders.HolderOf(body) == null || !listed.Contains(CardName(Name(body))) || IsNew(user))
                 continue;
 
-            Add(people, Name(body), body, false);
+            Add(people, Name(body).Trim(), body, false);
         }
 
         return people;

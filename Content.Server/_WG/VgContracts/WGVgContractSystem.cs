@@ -18,6 +18,7 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._WG.Newbie;
 using Content.Shared._WG.RoundSetup;
 using Content.Shared._WG.VgContracts;
+using Content.Shared.Access.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -430,11 +431,12 @@ public sealed partial class WGVgContractSystem : EntitySystem
         }
         else if (kind is WGVgContractKind.Cull or WGVgContractKind.Extraction)
         {
+            // The manifest reads a name off the ID card, which cuts a long one short.
             var visible = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (_cfg.GetCVar(CCVars.CrewManifestUnsecure) && _manifest.GetCrewManifest() is { } manifest)
             {
                 foreach (var entry in manifest.Entries)
-                    visible.Add(entry.Name);
+                    visible.Add(Clean(entry.Name, IdCardConsoleComponent.MaxFullNameLength));
             }
 
             var minds = EntityQueryEnumerator<MindComponent>();
@@ -444,7 +446,7 @@ public sealed partial class WGVgContractSystem : EntitySystem
                     continue;
 
                 var name = person.Character;
-                var listed = person == viewer || visible.Contains(name) && _jobs.MindTryGetJobId(id, out _);
+                var listed = person == viewer || visible.Contains(Clean(name, IdCardConsoleComponent.MaxFullNameLength)) && _jobs.MindTryGetJobId(id, out _);
                 choices[name] = !choices.ContainsKey(name) && listed && (kind == WGVgContractKind.Extraction
                     || person != viewer && Eligible(person) && Body(person) is { } body && !_mobState.IsDead(body));
             }
